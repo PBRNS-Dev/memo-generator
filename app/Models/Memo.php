@@ -23,6 +23,7 @@ class Memo extends Model
         'requester',
         'title',
         'body',
+        'template',
         'status',
         'approved_by',
         'approved_at',

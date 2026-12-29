@@ -1,3 +1,4 @@
+@ -1,30 +0,0 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
