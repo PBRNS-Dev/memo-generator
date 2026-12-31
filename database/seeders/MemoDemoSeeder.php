@@ -15,44 +15,50 @@ class MemoDemoSeeder extends Seeder
         $password = Hash::make('password'); 
 
         $superAdmin = User::updateOrCreate(
-            ['email' => '   viewer@mosd.com.my'],
+            ['email' => 'viewer@example.com'],
             [
                 'name' => 'Global View (Super Admin))',
                 'department' => 'HQ',
                 'password' => $password,
-                'role' => 'super_admin',    
+                'role' => 'super_admin',
+                'is_approved' => true,
             ]
         );
 
         $itsAdmin = User::updateOrCreate(
-            ['email' => 'adminITD@mosd.com.my'],
+            ['email' => 'adminITD@example.com'],
             [
                 'name' => 'ITD Admin',
                 'department' => 'ITD',
                 'password' => $password,
-                'role' => 'admin',    
+                'role' => 'admin',
+                'is_approved' => true,
             ]
         );
 
         $itdUser = User::updateOrCreate(
-            ['email' => 'ahmad@mosd.com.my'],
+            ['email' => 'ahmad@example.com'],
             [
                 'name' => 'Ahmad',
                 'department' => 'ITD',
                 'password' => $password,
-                'role' => 'user',    
+                'role' => 'user',
+                'is_approved' => true,
             ]
         );
 
         $hqUser = User::updateOrCreate(
-            ['email' => 'user@mosd.com.my'],
+            ['email' => 'user@example.com'],
             [
                 'name' => 'HQ User',
                 'department' => 'HQ',
                 'password' => $password,
-                'role' => 'user',       
+                'role' => 'user',  
+                'is_approved' => true,
             ]
         );
+
+        User::factory(10)->create();
 
         $now = now();
         $year = (int) $now->year;
